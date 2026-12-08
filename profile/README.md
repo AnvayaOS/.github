@@ -14,13 +14,15 @@
   <a href="https://anvaya.dev/changelog">Changelog</a>
 </p>
 
-> **Release line:** v1.8.2, SHAKTI boot readiness: a third kernel target for a
-> SHAKTI C-class board, proven on QEMU's `shakti_c` machine, with SHAKTI listed
-> as Buildable. anvaya.dev still serves v1.8.1, the release validation and
-> firmware maintenance release of the QEMU research line.
-> AnvayaOS has no accepted physical boot yet and has not had an external
-> security audit. The source repositories are private until the first public
-> release.
+> **Release line:** v1.8.6 — QEMU board models (`anvaya-fml13v01` and
+> `shakti_c`), a 1024×768 `ramfb` desktop with an interactive on-screen shell,
+> capability-scoped WASM app windows, and preemptible resident services, served
+> live at [anvaya.dev](https://anvaya.dev) and
+> [anvaya.dev/demo](https://anvaya.dev/demo).
+> DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable** (QEMU-proven only; no
+> accepted physical silicon boot yet), and a Phase-1 external third-party
+> security audit remains pending. The source repositories remain private until
+> the first public release.
 
 ## What AnvayaOS Is
 
@@ -52,15 +54,16 @@ flowchart TB
 Proven under QEMU by every release's gates:
 
 - Capability-based security with delegation, attenuation and lineage-based revocation
-- Preemptive real-time scheduling across four harts, with synchronous and asynchronous IPC
-- Drivers, storage and networking as signed, isolated user-mode tasks
-- ML-KEM, ML-DSA and SLH-DSA verified against NIST's official test vectors, with hybrid signatures on every package
+- Preemptive real-time scheduling with 20 ms slices and synchronous/asynchronous IPC
+- Drivers (VirtIO block, net, input), storage, networking, and compositor as signed, isolated user-mode tasks (`polling=0`, `kernel_fallbacks=0`)
+- Interactive 1024×768 `ramfb` desktop with on-screen shell and capability-scoped WASM app windows
+- ML-KEM, ML-DSA and SLH-DSA verified against pinned NIST ACVP test vectors, with hybrid signatures on packages
 - Twelve signed WebAssembly apps running with deny-by-default permissions
-- Signed userspace Broker/AEC and bounded WASM model execution, with identity, goals, quotas and a recoverable audit trail
-- Shared-runtime capability refinement within the published finite proof domain and wrapper/concurrency assumptions
+- Signed userspace Broker/AEC and isolated WASM model task, with identity, goals, quotas, protected M-mode checkpoint anchors, and a recoverable audit trail
+- Finite-model capability and VirtIO-transport formal proofs (Kani, Verus, Lean 4) within published proof-domain assumptions
 
-You can watch the kernel boot in your browser at
-[anvaya.dev/demo](https://anvaya.dev/demo). It finishes at an interactive shell.
+You can watch the kernel boot and interact with the desktop/shell in your browser at
+[anvaya.dev/demo](https://anvaya.dev/demo).
 
 ## Roadmap
 
@@ -75,23 +78,31 @@ You can watch the kernel boot in your browser at
 | 1.7.2 | Audit repairs and native intelligence (25 September 2026) | Released |
 | 1.8.0 | Intelligence and verification maturation (1 October 2026) | Released |
 | 1.8.1 | Firmware admission, proof-build maintenance and complete local gates (6 October 2026) | Released |
-| 1.8.2 | SHAKTI C-class boot readiness: third kernel target, QEMU `shakti_c` lanes, vendor kit (7 October 2026) | Tagged; emulated proof only, site stays on 1.8.1 |
-| 1.9 | Scale extensions and HAL; physical FML13V01 acceptance | Deferred; board unavailable |
+| 1.8.2 | SHAKTI C-class boot readiness: third kernel target, QEMU `shakti_c` lanes, vendor kit (7 October 2026) | Released |
+| 1.8.3 | Interrupt-delivery repair and restarted driver PLIC drain | Released |
+| 1.8.4 | SHAKTI C-class family kit, `rv64imac` build, fault-checked DTB copy | Released |
+| 1.8.5 | User-mode VirtIO input driver and interactive desktop groundwork | Released |
+| 1.8.6 | QEMU board models, 1024×768 `ramfb` desktop, WASM app windows, preemptible resident services | **Current release** (QEMU-proven; site & demo live) |
+| 1.9 | Scale extensions, HAL, and physical FML13V01 / SHAKTI silicon acceptance | Deferred; physical boards pending |
 
 Every milestone and its evidence is on the [status page](https://anvaya.dev/status).
 
 ## Repositories
 
+Source repositories remain private while pre-public hardening completes; public
+reference documentation and release evidence are served at
+[anvaya.dev](https://anvaya.dev).
+
 | Repository | What it holds | Visibility |
 | --- | --- | --- |
-| [anvaya](https://github.com/AnvayaOS/anvaya) | The operating system: nucleus, services, runtime and proofs | Private |
-| [rfcs](https://github.com/AnvayaOS/rfcs) | Design proposals and architecture decisions | Private |
-| [anvaya-site](https://github.com/AnvayaOS/anvaya-site) | Source of anvaya.dev | Private |
-| [anvaya-docs](https://github.com/AnvayaOS/anvaya-docs) | Documentation hub (planned) | Private |
-| [anvaya-sdk](https://github.com/AnvayaOS/anvaya-sdk) | Developer SDK (planned) | Private |
-| [anvaya-apps](https://github.com/AnvayaOS/anvaya-apps) | Reference apps and demos (planned) | Private |
-| [anvaya-hardware](https://github.com/AnvayaOS/anvaya-hardware) | Hardware specs and RISC-V extensions (planned) | Private |
-| [anvaya-infra](https://github.com/AnvayaOS/anvaya-infra) | CI/CD and infrastructure automation (planned) | Private |
+| `anvaya` | The operating system: nucleus, services, runtime and proofs | Private |
+| `rfcs` | Design proposals and architecture decisions ([public index](https://anvaya.dev/docs/rfcs)) | Private |
+| `anvaya-site` | Source of [anvaya.dev](https://anvaya.dev) and live demo backend | Private |
+| `anvaya-docs` | Documentation hub (planned) | Private |
+| `anvaya-sdk` | Developer SDK and guest tooling | Private |
+| `anvaya-apps` | Reference apps and demos | Private |
+| `anvaya-hardware` | Hardware specs and RISC-V extensions (planned) | Private |
+| `anvaya-infra` | CI/CD and infrastructure automation (planned) | Private |
 | [.github](https://github.com/AnvayaOS/.github) | This profile and the community files | Public |
 
 ## Get Involved
