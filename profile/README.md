@@ -14,7 +14,8 @@
   <a href="https://anvaya.dev/changelog">Changelog</a>
 </p>
 
-> **Release line:** v1.8.6 — QEMU board models (`anvaya-fml13v01` and
+> **Release line:** v1.8.8 (hardening and harness repair) on the v1.8.6
+> QEMU board models (`anvaya-fml13v01` and
 > `shakti_c`), a 1024×768 `ramfb` desktop with an interactive on-screen shell,
 > capability-scoped WASM app windows, and preemptible resident services, served
 > live at [anvaya.dev](https://anvaya.dev) and
@@ -82,7 +83,8 @@ You can watch the kernel boot and interact with the desktop/shell in your browse
 | 1.8.3 | Interrupt-delivery repair and restarted driver PLIC drain | Released |
 | 1.8.4 | SHAKTI C-class family kit, `rv64imac` build, fault-checked DTB copy | Released |
 | 1.8.5 | User-mode VirtIO input driver and interactive desktop groundwork | Released |
-| 1.8.6 | QEMU board models, 1024×768 `ramfb` desktop, WASM app windows, preemptible resident services | **Current release** (QEMU-proven; site & demo live) |
+| 1.8.6 | QEMU board models, 1024×768 `ramfb` desktop, WASM app windows, preemptible resident services | Released |
+| 1.8.8 | Hardening, lazy FPU context isolation, crash-safe native intelligence recovery and proof-harness repair (carries the v1.8.7 fixes) | **Current release** (QEMU-proven; site & demo live) |
 | 1.9 | Scale extensions, HAL, and physical FML13V01 / SHAKTI silicon acceptance | Deferred; physical boards pending |
 
 Every milestone and its evidence is on the [status page](https://anvaya.dev/status).
@@ -142,4 +144,4 @@ at your option, once it is mature enough. Release evidence is public now at
 
 ## Current release coordination
 
-This repository follows the **v1.8.6 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.
+This repository follows the **v1.8.8 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.

@@ -1,10 +1,16 @@
+# v1.8.8 coordinated maintenance release
+
+Core release `ff98ac7c9754922a501d5237fecf86ef2cfea060` (tag v1.8.8, nucleus 1.8.8) is a maintenance release with no new features. It carries forward the v1.8.7 fixes for faults found by the v1.8.6 audit (A-01–H-11), including per-task floating-point state isolation, and gives delegation-chain links in two Kani harness families the REVOKE right that the stricter v1.8.7 revocation check requires. The v1.8.7 tag stays published, but its source does not pass the complete nucleus-model Kani gate; v1.8.8 supersedes it.
+
+At that commit all five exact-source local groups passed, including the complete nucleus-model inventory (135 Kani harnesses in 16 shards) and the formal group with Kani, Verus and Lean. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
+
+## Historical coordination
+
 # v1.8.6 coordinated release
 
 Core candidate `e85538251c7614bc013affc21ac6f32e6da6c2c6` adds the QEMU board models, a ramfb desktop with an on-screen shell, WASM app windows and preemptible resident services. The FML13V01 model runs the desktop, and the SHAKTI model runs headless services. Virtio-gpu is deferred.
 
 The [core acceptance contract](https://github.com/AnvayaOS/anvaya/blob/e85538251c7614bc013affc21ac6f32e6da6c2c6/evidence/V1_8_6_CLOSURE.md) requires five exact-source local groups, the full model inventory, signed assets and a coordinated deployment of the site and demo. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
-
-## Historical coordination
 
 # v1.8.4 coordinated patch release — SHAKTI C-class family kit
 
