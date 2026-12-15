@@ -14,7 +14,7 @@
   <a href="https://anvaya.dev/changelog">Changelog</a>
 </p>
 
-> **Release line:** v1.8.8 (hardening and harness repair) on the v1.8.6
+> **Release line:** v1.9.0 (VM scale and input repair) on the v1.8.6
 > QEMU board models (`anvaya-fml13v01` and
 > `shakti_c`), a 1024×768 `ramfb` desktop with an interactive on-screen shell,
 > capability-scoped WASM app windows, and preemptible resident services, served
@@ -84,8 +84,9 @@ You can watch the kernel boot and interact with the desktop/shell in your browse
 | 1.8.4 | SHAKTI C-class family kit, `rv64imac` build, fault-checked DTB copy | Released |
 | 1.8.5 | User-mode VirtIO input driver and interactive desktop groundwork | Released |
 | 1.8.6 | QEMU board models, 1024×768 `ramfb` desktop, WASM app windows, preemptible resident services | Released |
-| 1.8.8 | Hardening, lazy FPU context isolation, crash-safe native intelligence recovery and proof-harness repair (carries the v1.8.7 fixes) | **Current release** (QEMU-proven; site & demo live) |
-| 1.9 | Scale extensions, HAL, and physical FML13V01 / SHAKTI silicon acceptance | Deferred; physical boards pending |
+| 1.8.8 | Hardening, lazy FPU context isolation, crash-safe native intelligence recovery and proof-harness repair (carries the v1.8.7 fixes) | Released |
+| 1.9.0 | VM memory and task scale, one-command desktop launcher and keyboard repair; new desktop, device and app code as libraries that do not boot yet | **Current release** (QEMU-proven; site & demo live) |
+| Later | HAL, and physical FML13V01 / SHAKTI silicon acceptance | Physical boards pending |
 
 Every milestone and its evidence is on the [status page](https://anvaya.dev/status).
 
@@ -144,4 +145,4 @@ at your option, once it is mature enough. Release evidence is public now at
 
 ## Current release coordination
 
-This repository follows the **v1.8.8 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.
+This repository follows the **v1.9.0 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.

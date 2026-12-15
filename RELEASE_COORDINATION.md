@@ -1,10 +1,18 @@
+# v1.9.0 coordinated release
+
+Core release `361c60f8ca7797cfd1ee1af1c7b02263fc462269` (tag v1.9.0, nucleus 1.9.0) raises the memory and task limits of the QEMU desktop and fixes its keyboard. The interactive kernel accepts 128–2048 MiB of RAM (tested at 128 and 512 MiB), maps 2 MiB megapages and has 32 task slots; `scripts/anvaya-vm.sh` starts the desktop with one command. Each resident Driver has its own interrupt endpoint, so pressing a key while the pointer moves no longer stops the keyboard.
+
+The booted desktop is otherwise the v1.8.8 one. The new compositor, desktop shell, Powerbox, device Drivers, file store, network protocols and app suite are library code that no AnvayaOS image runs yet. [What boots today](https://github.com/AnvayaOS/anvaya/blob/v1.9.0/V1_9_0_GOAL.md) and the [open issues](https://github.com/AnvayaOS/anvaya/blob/v1.9.0/V1_9_0_OPEN_ISSUES.md) list the details.
+
+All five local release groups passed at that commit, including the formal group with Kani (149 harnesses in 16 shards), Verus and Lean. The Kani shards ran at its parent `10ff028e23efe9373d8def84913847ddbd21531b`. The release commit changes only five Markdown files, and its formal group revalidated every shard result against identical proof inputs. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
+
+## Historical coordination
+
 # v1.8.8 coordinated maintenance release
 
 Core release `ff98ac7c9754922a501d5237fecf86ef2cfea060` (tag v1.8.8, nucleus 1.8.8) is a maintenance release with no new features. It carries forward the v1.8.7 fixes for faults found by the v1.8.6 audit (A-01–H-11), including per-task floating-point state isolation, and gives delegation-chain links in two Kani harness families the REVOKE right that the stricter v1.8.7 revocation check requires. The v1.8.7 tag stays published, but its source does not pass the complete nucleus-model Kani gate; v1.8.8 supersedes it.
 
 At that commit all five exact-source local groups passed, including the complete nucleus-model inventory (135 Kani harnesses in 16 shards) and the formal group with Kani, Verus and Lean. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
-
-## Historical coordination
 
 # v1.8.6 coordinated release
 
