@@ -14,16 +14,18 @@
   <a href="https://anvaya.dev/changelog">Changelog</a>
 </p>
 
-> **Release line:** v1.9.0 (VM scale and input repair) on the v1.8.6
-> QEMU board models (`anvaya-fml13v01` and
-> `shakti_c`), a 1024×768 `ramfb` desktop with an interactive on-screen shell,
-> capability-scoped WASM app windows, and preemptible resident services, served
-> live at [anvaya.dev](https://anvaya.dev) and
-> [anvaya.dev/demo](https://anvaya.dev/demo).
-> DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable** (QEMU-proven only; no
-> accepted physical silicon boot yet), and a Phase-1 external third-party
-> security audit remains pending. The source repositories remain private until
-> the first public release.
+> **Release line:** v1.9.0 (VM scale and input repair), building on the v1.8.8
+> hardened base and v1.8.6 QEMU board models (`anvaya-fml13v01` and
+> `shakti_c`): interactive `128–2048 MiB` VM RAM, 2 MiB megapages, 32 task slots,
+> per-Driver interrupt endpoints, a `1024×768` `ramfb` desktop with an on-screen
+> shell, capability-scoped WASM app windows, and preemptible resident services,
+> served live at [anvaya.dev](https://anvaya.dev) and
+> [anvaya.dev/demo](https://anvaya.dev/demo). Newer v1.9 desktop, device, VFS,
+> TLS and app libraries are tested in source and not connected to the booted
+> image yet. DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable**
+> (QEMU-proven only; no accepted physical silicon boot yet), and a Phase-1
+> external third-party security audit remains pending. The source repositories
+> remain private until the first public release.
 
 ## What AnvayaOS Is
 
@@ -101,11 +103,11 @@ reference documentation and release evidence are served at
 | `anvaya` | The operating system: nucleus, services, runtime and proofs | Private |
 | `rfcs` | Design proposals and architecture decisions ([public index](https://anvaya.dev/docs/rfcs)) | Private |
 | `anvaya-site` | Source of [anvaya.dev](https://anvaya.dev) and live demo backend | Private |
-| `anvaya-docs` | Documentation hub (planned) | Private |
-| `anvaya-sdk` | Developer SDK and guest tooling | Private |
+| `anvaya-docs` | Documentation hub: guides, API references and tutorials | Private |
+| `anvaya-sdk` | Developer SDK, `anvaya-ui` and guest tooling | Private |
 | `anvaya-apps` | Reference apps and demos | Private |
 | `anvaya-hardware` | Hardware specs and RISC-V extensions (planned) | Private |
-| `anvaya-infra` | CI/CD and infrastructure automation (planned) | Private |
+| `anvaya-infra` | Infrastructure guides and VM runbooks (core scripts live in `anvaya`) | Private |
 | [.github](https://github.com/AnvayaOS/.github) | This profile and the community files | Public |
 
 ## Get Involved
