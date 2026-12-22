@@ -1,3 +1,13 @@
+# v1.9.1 coordinated release
+
+Core release `6f3fb7fc2bd120f8cf98213fad585649565ac574` (tag v1.9.1, nucleus 1.9.1) hardens v1.9.0. It closes the 42 defects recorded in the [v1.9.0 open issues](https://github.com/AnvayaOS/anvaya/blob/v1.9.1/V1_9_0_OPEN_ISSUES.md) and the findings of a second audit pass, across the kernel and VirtIO transport, encrypted file store and 9P, network and TLS, desktop, WASM runtime, SDK and apps. The [closure ledger](https://github.com/AnvayaOS/anvaya/blob/v1.9.1/V1_9_1_CLOSURE.md) lists each fix and its checks.
+
+The booted desktop looks and works like v1.9.0. The hardened desktop, device, network and app code is tested as libraries and standalone RV64 images, and no AnvayaOS image boots it yet. [What boots today](https://github.com/AnvayaOS/anvaya/blob/v1.9.1/V1_9_0_GOAL.md) has the details.
+
+All five local release groups passed at that commit, including the formal group with Kani (152 nucleus-model harnesses in 16 shards), Verus and Lean. The Kani shards ran at its parent `d14beff8db430499bc35792a562974b995f23c3f`. The release commit changes only three Markdown files, and its formal group revalidated every shard result against identical proof inputs. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
+
+## Historical coordination
+
 # v1.9.0 coordinated release
 
 Core release `361c60f8ca7797cfd1ee1af1c7b02263fc462269` (tag v1.9.0, nucleus 1.9.0) raises the memory and task limits of the QEMU desktop and fixes its keyboard. The interactive kernel accepts 128–2048 MiB of RAM (tested at 128 and 512 MiB), maps 2 MiB megapages and has 32 task slots; `scripts/anvaya-vm.sh` starts the desktop with one command. Each resident Driver has its own interrupt endpoint, so pressing a key while the pointer moves no longer stops the keyboard.
@@ -5,8 +15,6 @@ Core release `361c60f8ca7797cfd1ee1af1c7b02263fc462269` (tag v1.9.0, nucleus 1.9
 The booted desktop is otherwise the v1.8.8 one. The new compositor, desktop shell, Powerbox, device Drivers, file store, network protocols and app suite are library code that no AnvayaOS image runs yet. [What boots today](https://github.com/AnvayaOS/anvaya/blob/v1.9.0/V1_9_0_GOAL.md) and the [open issues](https://github.com/AnvayaOS/anvaya/blob/v1.9.0/V1_9_0_OPEN_ISSUES.md) list the details.
 
 All five local release groups passed at that commit, including the formal group with Kani (149 harnesses in 16 shards), Verus and Lean. The Kani shards ran at its parent `10ff028e23efe9373d8def84913847ddbd21531b`. The release commit changes only five Markdown files, and its formal group revalidated every shard result against identical proof inputs. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
-
-## Historical coordination
 
 # v1.8.8 coordinated maintenance release
 

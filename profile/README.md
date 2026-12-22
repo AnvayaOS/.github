@@ -14,15 +14,15 @@
   <a href="https://anvaya.dev/changelog">Changelog</a>
 </p>
 
-> **Release line:** v1.9.0 (VM scale and input repair), building on the v1.8.8
-> hardened base and v1.8.6 QEMU board models (`anvaya-fml13v01` and
+> **Release line:** v1.9.1 (security and soundness hardening of v1.9.0), building
+> on the v1.8.8 hardened base and v1.8.6 QEMU board models (`anvaya-fml13v01` and
 > `shakti_c`): interactive `128–2048 MiB` VM RAM, 2 MiB megapages, 32 task slots,
 > per-Driver interrupt endpoints, a `1024×768` `ramfb` desktop with an on-screen
 > shell, capability-scoped WASM app windows, and preemptible resident services,
 > served live at [anvaya.dev](https://anvaya.dev) and
 > [anvaya.dev/demo](https://anvaya.dev/demo). Newer v1.9 desktop, device, VFS,
-> TLS and app libraries are tested in source and not connected to the booted
-> image yet. DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable**
+> TLS and app libraries are hardened and tested in source and not connected to
+> the booted image yet. DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable**
 > (QEMU-proven only; no accepted physical silicon boot yet), and a Phase-1
 > external third-party security audit remains pending. The source repositories
 > remain private until the first public release.
@@ -87,7 +87,8 @@ You can watch the kernel boot and interact with the desktop/shell in your browse
 | 1.8.5 | User-mode VirtIO input driver and interactive desktop groundwork | Released |
 | 1.8.6 | QEMU board models, 1024×768 `ramfb` desktop, WASM app windows, preemptible resident services | Released |
 | 1.8.8 | Hardening, lazy FPU context isolation, crash-safe native intelligence recovery and proof-harness repair (carries the v1.8.7 fixes) | Released |
-| 1.9.0 | VM memory and task scale, one-command desktop launcher and keyboard repair; new desktop, device and app code as libraries that do not boot yet | **Current release** (QEMU-proven; site & demo live) |
+| 1.9.0 | VM memory and task scale, one-command desktop launcher and keyboard repair; new desktop, device and app code as libraries that do not boot yet | Released |
+| 1.9.1 | Security and soundness hardening: closes the 42 recorded v1.9.0 defects and a second audit pass; the new desktop, device and app code still does not boot | **Current release** (QEMU-proven; site & demo live) |
 | Later | HAL, and physical FML13V01 / SHAKTI silicon acceptance | Physical boards pending |
 
 Every milestone and its evidence is on the [status page](https://anvaya.dev/status).
@@ -147,4 +148,4 @@ at your option, once it is mature enough. Release evidence is public now at
 
 ## Current release coordination
 
-This repository follows the **v1.9.0 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.
+This repository follows the **v1.9.1 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.
