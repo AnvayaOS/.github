@@ -14,15 +14,13 @@
   <a href="https://anvaya.dev/changelog">Changelog</a>
 </p>
 
-> **Release line:** v1.9.1 (security and soundness hardening of v1.9.0), building
-> on the v1.8.8 hardened base and v1.8.6 QEMU board models (`anvaya-fml13v01` and
-> `shakti_c`): interactive `128–2048 MiB` VM RAM, 2 MiB megapages, 32 task slots,
-> per-Driver interrupt endpoints, a `1024×768` `ramfb` desktop with an on-screen
-> shell, capability-scoped WASM app windows, and preemptible resident services,
-> served live at [anvaya.dev](https://anvaya.dev) and
-> [anvaya.dev/demo](https://anvaya.dev/demo). Newer v1.9 desktop, device, VFS,
-> TLS and app libraries are hardened and tested in source and not connected to
-> the booted image yet. DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable**
+> **Release line:** v1.9.2 (the booted desktop). On QEMU, AnvayaOS boots a window
+> manager with fourteen native apps, up to `3840×2160`, on an encrypted disk that
+> opens with a password. Drivers, services and the desktop start again when they
+> fail, and apps run on several cores. Try it at
+> [anvaya.dev/demo](https://anvaya.dev/demo). WASM desktop apps, Powerbox dialogs,
+> host folders and 3D do not boot yet. The QEMU board models (`anvaya-fml13v01` and
+> `shakti_c`) stay. DC-ROMA FML13V01 and SHAKTI C-class remain **Buildable**
 > (QEMU-proven only; no accepted physical silicon boot yet), and a Phase-1
 > external third-party security audit remains pending. The source repositories
 > remain private until the first public release.
@@ -59,11 +57,17 @@ Proven under QEMU by every release's gates:
 - Capability-based security with delegation, attenuation and lineage-based revocation
 - Preemptive real-time scheduling with 20 ms slices and synchronous/asynchronous IPC
 - Drivers (VirtIO block, net, input), storage, networking, and compositor as signed, isolated user-mode tasks (`polling=0`, `kernel_fallbacks=0`)
-- Interactive 1024×768 `ramfb` desktop with on-screen shell and capability-scoped WASM app windows
+- Interactive desktop with an on-screen shell and capability-scoped app windows
 - ML-KEM, ML-DSA and SLH-DSA verified against pinned NIST ACVP test vectors, with hybrid signatures on packages
 - Twelve signed WebAssembly apps running with deny-by-default permissions
 - Signed userspace Broker/AEC and isolated WASM model task, with identity, goals, quotas, protected M-mode checkpoint anchors, and a recoverable audit trail
 - Finite-model capability and VirtIO-transport formal proofs (Kani, Verus, Lean 4) within published proof-domain assumptions
+
+Checked on the running v1.9.2 desktop, outside the release gates:
+
+- Fourteen native apps, isolated from each other: Terminal, Files, Text Editor, Notes, Calculator, Clock, Calendar, Media Player, Screenshot, Archive Tool, Settings, Task Manager, App Manager and Anvaya Web
+- Display, sound, input and clipboard through signed user-mode drivers, restarted after a fault
+- An encrypted disk with a password, a lock screen, and an assistant that only proposes steps
 
 You can watch the kernel boot and interact with the desktop/shell in your browser at
 [anvaya.dev/demo](https://anvaya.dev/demo).
@@ -88,8 +92,9 @@ You can watch the kernel boot and interact with the desktop/shell in your browse
 | 1.8.6 | QEMU board models, 1024×768 `ramfb` desktop, WASM app windows, preemptible resident services | Released |
 | 1.8.8 | Hardening, lazy FPU context isolation, crash-safe native intelligence recovery and proof-harness repair (carries the v1.8.7 fixes) | Released |
 | 1.9.0 | VM memory and task scale, one-command desktop launcher and keyboard repair; new desktop, device and app code as libraries that do not boot yet | Released |
-| 1.9.1 | Security and soundness hardening: closes the 42 recorded v1.9.0 defects and a second audit pass; the new desktop, device and app code still does not boot | **Current release** (QEMU-proven; site & demo live) |
-| Later | HAL, and physical FML13V01 / SHAKTI silicon acceptance | Physical boards pending |
+| 1.9.1 | Security and soundness hardening: closes the 42 recorded v1.9.0 defects and a second audit pass; the new desktop, device and app code still does not boot | Released |
+| 1.9.2 | The booted desktop: fourteen native apps on an encrypted disk, automatic restarts, apps on several cores, and a smaller kernel | **Current release** (QEMU-proven; site & demo live) |
+| Later | WASM desktop apps, and physical FML13V01 / SHAKTI silicon acceptance | Physical boards pending |
 
 Every milestone and its evidence is on the [status page](https://anvaya.dev/status).
 
@@ -148,4 +153,4 @@ at your option, once it is mature enough. Release evidence is public now at
 
 ## Current release coordination
 
-This repository follows the **v1.9.1 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.
+This repository follows the **v1.9.2 release line**. The [coordination record](../RELEASE_COORDINATION.md) identifies the exact core source and acceptance requirements. Physical-board acceptance and external audit remain pending.

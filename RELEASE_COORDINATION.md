@@ -1,3 +1,13 @@
+# v1.9.2 coordinated release
+
+Core release `b96355fd7e5ece347ddd451afa9677ad9c37bfbe` (tag v1.9.2, nucleus 1.9.2) boots the desktop. On QEMU, the interactive image starts a window manager with fourteen native apps, each a process of its own, up to 3840x2160, on an encrypted disk that opens with a password. Drivers, Services and the desktop start again when they fail, and apps run on the other cores. The [changelog](https://github.com/AnvayaOS/anvaya/blob/v1.9.2/CHANGELOG.md) has every change.
+
+The kernel's privileged code shrank from 26,040 to 18,361 lines, mostly because 5,743 lines that only the proofs use moved to the proof tree. The WASM desktop apps, the Powerbox dialogs, host folders and 3D do not boot yet. The [closure ledger](https://github.com/AnvayaOS/anvaya/blob/v1.9.2/V1_9_2_CLOSURE.md) lists the checks and the known limits.
+
+All five local release groups passed at that commit, including the formal group with Kani (159 nucleus-model harnesses in 16 shards), Verus and Lean. The Kani shards and the live checks of the desktop ran at its parent `f056079503b2e451650e2e93ee441e26417a4bc3`. The release commit changes only ten Markdown files, and its formal group revalidated every shard result against identical proof inputs. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
+
+## Historical coordination
+
 # v1.9.1 coordinated release
 
 Core release `6f3fb7fc2bd120f8cf98213fad585649565ac574` (tag v1.9.1, nucleus 1.9.1) hardens v1.9.0. It closes the 42 defects recorded in the [v1.9.0 open issues](https://github.com/AnvayaOS/anvaya/blob/v1.9.1/V1_9_0_OPEN_ISSUES.md) and the findings of a second audit pass, across the kernel and VirtIO transport, encrypted file store and 9P, network and TLS, desktop, WASM runtime, SDK and apps. The [closure ledger](https://github.com/AnvayaOS/anvaya/blob/v1.9.1/V1_9_1_CLOSURE.md) lists each fix and its checks.
@@ -5,8 +15,6 @@ Core release `6f3fb7fc2bd120f8cf98213fad585649565ac574` (tag v1.9.1, nucleus 1.9
 The booted desktop looks and works like v1.9.0. The hardened desktop, device, network and app code is tested as libraries and standalone RV64 images, and no AnvayaOS image boots it yet. [What boots today](https://github.com/AnvayaOS/anvaya/blob/v1.9.1/V1_9_0_GOAL.md) has the details.
 
 All five local release groups passed at that commit, including the formal group with Kani (152 nucleus-model harnesses in 16 shards), Verus and Lean. The Kani shards ran at its parent `d14beff8db430499bc35792a562974b995f23c3f`. The release commit changes only three Markdown files, and its formal group revalidated every shard result against identical proof inputs. The site and live demo deploy together from this source. DC-ROMA FML13V01 and SHAKTI C-class retain Buildable status. Physical-board acceptance and external audit remain pending.
-
-## Historical coordination
 
 # v1.9.0 coordinated release
 
